@@ -1,0 +1,161 @@
+
+body {
+    font-family: "Gilda Display",serif;
+    font-size: 15px; /* ขนาดพื้นฐาน */
+    line-height: 1.6; /* ระยะห่างระหว่างบรรทัดที่ทำให้เว็บดูโปร */
+    color: #ffffff; /* สีตัวอักษรหลักของ Link Click คือสีขาว */
+    background-color: #2b2022;
+}
+
+/* ์animation */
+@keyframes fadeInLeftCustom {
+    0% {
+        opacity: 0;
+        /* วิ่งมาจากทางซ้าย -80px เพื่อให้เห็นระยะไหลที่ชัดเจน */
+        transform: translateX(-80px); 
+        filter: blur(2px); /* เพิ่มความนวลตอนเริ่มเหมือนในคลิป */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+@keyframes noise-animation {
+    0% { background-position: 0 0; }
+    20% { background-position: 10px 10px; }
+    40% { background-position: -5px 15px; }
+    60% { background-position: 15px -5px; }
+    80% { background-position: -10px -10px; }
+    100% { background-position: 0 0; }
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* วิ่งไปครึ่งนึงแล้ววนใหม่ */
+}
+/* navbar section */
+.menu-checkbox {
+    display: none;
+}
+.nav-menu {
+    position: fixed;
+    top: 0;
+    width: 80%;
+    height: 100vh;
+    transition: 0.5s; /* Animation ตอนเลื่อน */
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+    list-style-type: none;
+    text-align: center;
+    letter-spacing: 0.4em;
+    opacity: 0;
+    background-color: #2b2022;
+}
+.nav-menu li {
+    margin: 0.8em;
+    opacity: 0;
+}
+
+#menu-toggle:checked ~ .nav-menu {
+    visibility: visible;
+    opacity: 1;
+}
+#menu-toggle:checked ~ .nav-menu li {
+    /* animation: fadeInUp 0.5s ease forwards; */
+    animation: fadeInLeftCustom 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(1) { animation-delay: 0.11s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(2) { animation-delay: 0.22s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(3) { animation-delay: 0.33s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(4) { animation-delay: 0.44s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(5) { animation-delay: 0.55s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(6) { animation-delay: 0.66s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(7) { animation-delay: 0.77s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(8) { animation-delay: 0.88s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(9) { animation-delay: 0.99s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(10) { animation-delay: 1.1s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(11) { animation-delay: 1.21s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(12) { animation-delay: 0s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(13) { animation-delay: 0.22s; }
+#menu-toggle:checked ~ .nav-menu li:nth-of-type(14) { animation-delay: 0.33s; }
+
+
+.hamburger-button {
+    position: absolute;
+    top: 3%;
+    left: 85%;
+    /* cursor: pointer; เปลี่ยนรูป cursor เผื่อ media เป็น desktop */
+    display: block;
+    width: 25px;
+    height: 25px;
+    z-index: 100;
+}
+.hamburger-button span {
+  display: block;
+  width: 25px;
+  height: 1px;
+  background-color: white;
+  margin: 3px;
+  transition: 0.3s;
+}
+#menu-toggle:checked ~ .hamburger-button span:nth-child(1) {
+    transform: translateY(4px) rotate(20deg);
+}
+
+#menu-toggle:checked ~ .hamburger-button span:nth-child(2) {
+    opacity: 0;
+}
+
+#menu-toggle:checked ~ .hamburger-button span:nth-child(3) {
+    transform: translateY(-4px) rotate(-20deg);
+}
+
+.separator {
+    width: 25px;
+    height: 1px;
+    background-color: white;
+    align-self: center; 
+    margin: 15px auto; 
+    opacity: 0.5;
+}
+
+.bg-noise {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    width: 200%;
+    height: 200%;
+    /* ใช้ภาพ Noise แบบโปร่งแสง (สามารถหาไฟล์ noise.png เล็กๆ มาใส่ได้) */
+    background-image: url('../images/film_grain.png'); 
+    opacity: 0.5; /* ปรับให้จางๆ เพื่อไม่ให้กวนสายตา */
+    pointer-events: none; /* เพื่อให้ยังกดคลิกเมนูได้ปกติ */
+    z-index: 10; /* ให้อยู่ข้างหลังตัวอักษร */
+    background-size: 100px 100px; /* ย่อขนาดจุดให้เล็กๆ */
+    animation: noise-animation 0.2s infinite;
+}
+.scrolling-text-container {
+    position: absolute; /* ให้อิงตามขนาดของ .nav-menu */
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%); /* ให้อยู่กลางจอแนวตั้ง */
+    overflow: hidden;
+    z-index: -2; /* อยู่หลัง ul และหลัง separator */
+    pointer-events: none;
+    opacity: 0.03; /* จางมากๆ จะได้ไม่กวนตัวหนังสือหลัก */
+}
+
+.scrolling-text {
+    font-size: 80vw;
+    font-weight: 200;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    color: white;
+    display: inline-block;
+    animation: scroll-left 60s linear infinite;
+}
