@@ -180,9 +180,11 @@ body {
 }
 .hero-logo {
     position: fixed;
-    top: 20px; 
+    top: -20px; 
     left: 50%; 
     transform: translateX(-50%); /* แก้การเบนขวา */
+    z-index: 10;
+    animation: scroll-up 0.6s ease-out;
 }
 a {
     text-decoration: none;
@@ -192,9 +194,111 @@ a:visited {
     text-decoration: none;
 }
 
+.big-hero {
+    position: fixed;
+    /* 1. จัดกลางแกน X (แนวนอน) */
+    left: 50%;
+    transform: translateX(-50%); /* ใช้แค่ X อย่างเดียว ไม่ต้องใช้ Y */
 
+    /* 2. จัดตำแหน่งแกน Y (แนวตั้ง) ด้วยระยะห่างจากขอบบน */
+    /* คุณบอกว่าอยากให้ซ้อนกับ olarnie แต่ไม่ถึง hamburger */
+    /* ลองปรับตัวเลข px ตรงนี้ดูครับ จนกว่าหัวรูปจะอยู่ต่ำกว่าเมนูพอดี */
+    top: 70px; 
 
+    /* 3. คุมขนาดให้ขยายสวยๆ แบบต้นฉบับ (Cover) */
+    max-width: 90%;  
+    max-height: 70%;
+    object-fit: contain;
+    z-index: 1;
+    animation: zoomInEffect 2s ease-out forwards;
+}
 
+.thumb-small {
+    /* 1. ใช้ Position เพื่อล็อกตำแหน่งไว้ล่างจอ */
+    position: fixed;
+    top: 550px;
+    left: 30%;
+    transform: translateX(-50%);
+    z-index: 10; /* ต้องสูงกว่ารูปใหญ่ ไม่งั้นจะกดไม่ได้ */
+
+    /* 2. ใช้ Flex เพื่อจัดรูปข้างในให้เรียงกัน */
+    display: flex;         /* เปิดใช้งาน Flexbox */
+    flex-direction: row;   /* เรียงเป็นแถวนอน (ค่าเริ่มต้น) */
+    justify-content: center; /* จัดให้รูปอยู่กลางกล่องแม่ */
+    align-items: center;   /* จัดกลางแนวตั้งภายในแถว */
+    gap: 10px;            /* เว้นระยะห่างระหว่างรูป (ง่ายกว่าใช้ margin) */
+    
+    padding: 10px;
+    opacity: 0;
+    animation: fadeInLeftHero 0.9s ease-in-out forwards;
+    animation-delay: 0.2s;
+}
+
+@keyframes fadeInLeftHero {
+    from {
+        transform: translateX(-65%); 
+        opacity: 0;
+    }
+    to {
+        transform: translateX(-50%);
+        opacity: 1;
+    }
+} 
+
+.thumb-item {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+@keyframes zoomInEffect {
+    from {
+        transform: translateX(-50%) scale(1.05); 
+    }
+    to {
+        transform: translateX(-50%) scale(1);   
+    }
+}
+
+@keyframes scroll-up {
+    from { 
+        transform: translate(-50%, 15%);
+        opacity: 0.5;
+    }
+    to { 
+        transform: translate(-50%, 0); 
+        opacity: 1;
+    } /* วิ่งไปครึ่งนึงแล้ววนใหม่ */
+}
+
+.thumb-accessory {
+    position: fixed;
+    top: 493px;
+    right: 2%;
+    max-width: 51%;  
+    max-height: 31%;
+    /* object-fit: contain; */
+    z-index: 2;
+    opacity: 0;
+    animation: zoomInBlurEffect 1.5s ease-out forwards;
+    animation-delay: 0.7s;
+}
+
+@keyframes zoomInBlurEffect {
+    from {
+        transform: scale(1.1) ;
+        filter: blur(2px); 
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        filter: blur(0);   
+        opacity: 1;
+    }
+}
 
 /* เมื่อใน body มี checkbox ที่ถูก check */
 body:has(#menu-toggle:checked) main { visibility: hidden; }
