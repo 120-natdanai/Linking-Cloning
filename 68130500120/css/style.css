@@ -1,18 +1,19 @@
+/* ===== HEADER ===== */
 
 body {
     font-family: "Gilda Display",serif;
-    font-size: 15px; /* ขนาดพื้นฐาน */
+    font-size: 1em; /* ขนาดพื้นฐาน */
     line-height: 1.6; /* ระยะห่างระหว่างบรรทัดที่ทำให้เว็บดูโปร */
     color: #ffffff; /* สีตัวอักษรหลักของ Link Click คือสีขาว */
     background-color: #2b2022;
 }
 
-/* ์animation */
+/* animation */
 @keyframes fadeInLeftCustom {
     0% {
         opacity: 0;
         /* วิ่งมาจากทางซ้าย -80px เพื่อให้เห็นระยะไหลที่ชัดเจน */
-        transform: translateX(-80px); 
+        transform: translateX(-60px); 
         filter: blur(2px); /* เพิ่มความนวลตอนเริ่มเหมือนในคลิป */
     }
     100% {
@@ -49,12 +50,11 @@ body {
     padding-top: 40px;
     list-style-type: none;
     text-align: center;
-    letter-spacing: 0.4em;
+    letter-spacing: 0.3em;
     opacity: 0;
-    background-color: #2b2022;
 }
 .nav-menu li {
-    margin: 0.8em;
+    margin: 1.5em;
     opacity: 0;
 }
 
@@ -84,10 +84,10 @@ body {
 
 
 .hamburger-button {
-    position: absolute;
-    top: 3%;
-    left: 85%;
-    /* cursor: pointer; เปลี่ยนรูป cursor เผื่อ media เป็น desktop */
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    cursor: pointer; /* เปลี่ยนรูป cursor เผื่อ media เป็น desktop */
     display: block;
     width: 25px;
     height: 25px;
@@ -140,7 +140,7 @@ body {
 }
 .scrolling-text-container {
     position: absolute; /* ให้อิงตามขนาดของ .nav-menu */
-    top: 50%;
+    top: 52%;
     left: 0;
     width: 100%;
     transform: translateY(-50%); /* ให้อยู่กลางจอแนวตั้ง */
@@ -151,7 +151,7 @@ body {
 }
 
 .scrolling-text {
-    font-size: 80vw;
+    font-size: 250px;
     font-weight: 200;
     letter-spacing: -0.05em;
     white-space: nowrap;
@@ -159,3 +159,46 @@ body {
     display: inline-block;
     animation: scroll-left 60s linear infinite;
 }
+
+
+.official-x {
+    display: block;
+    position: fixed;
+    top: 5px;
+    left: 20px;
+    cursor: pointer;
+    width: 40.6px;
+    height: 33.06px;
+}
+.official-x-text {
+    font-size: 0.5em;
+}
+.official-x-img {
+    position: fixed;
+    top: 28px;
+    left: 30px;
+}
+.hero-logo {
+    position: fixed;
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%); /* แก้การเบนขวา */
+}
+a {
+    text-decoration: none;
+}
+a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+
+
+/* เมื่อใน body มี checkbox ที่ถูก check */
+body:has(#menu-toggle:checked) main { visibility: hidden; }
+body:has(#menu-toggle:checked) footer { visibility: hidden; }
+
+/* เปิด nav-menu */
+body:has(#menu-toggle:checked) .nav-menu { display: block; }
