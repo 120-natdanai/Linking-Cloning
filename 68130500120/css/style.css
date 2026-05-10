@@ -212,17 +212,6 @@ a:visited {
 }
 
 .big-hero {
-    position: relative;
-    /* 1. จัดกลางแกน X (แนวนอน) */
-    left: 50%;
-    transform: translateX(-50%); /* ใช้แค่ X อย่างเดียว ไม่ต้องใช้ Y */
-
-    /* 2. จัดตำแหน่งแกน Y (แนวตั้ง) ด้วยระยะห่างจากขอบบน */
-    /* คุณบอกว่าอยากให้ซ้อนกับ olarnie แต่ไม่ถึง hamburger */
-    /* ลองปรับตัวเลข px ตรงนี้ดูครับ จนกว่าหัวรูปจะอยู่ต่ำกว่าเมนูพอดี */
-    margin-top: 70px; 
-
-    /* 3. คุมขนาดให้ขยายสวยๆ แบบต้นฉบับ (Cover) */
     max-width: 90%;  
     height: auto;
     object-fit: contain;
@@ -230,20 +219,21 @@ a:visited {
     animation: zoomInEffect 2s ease-out forwards;
 }
 
-.thumb-small {
-    /* 1. ใช้ Position เพื่อล็อกตำแหน่งไว้ล่างจอ */
-    position: absolute;
-    /* top: 550px;
-    left: 30%;
-    transform: translateX(-50%); */
-    bottom: 5em;
-    left: 8em;
-    z-index: 10; /* ต้องสูงกว่ารูปใหญ่ ไม่งั้นจะกดไม่ได้ */
+.thumb-big {
+    position: relative;
+    width: 90%;
+    max-width: 600px; /* จำกัดขนาดไม่ให้ใหญ่เกินไปในจอคอม */
+    display: flex;
+    justify-content: center;
+}
 
-    /* 2. ใช้ Flex เพื่อจัดรูปข้างในให้เรียงกัน */
+.thumb-small {
+    position: relative;
+    z-index: 10; 
+
     display: flex;         /* เปิดใช้งาน Flexbox */
     flex-direction: row;   /* เรียงเป็นแถวนอน (ค่าเริ่มต้น) */
-    justify-content: center; /* จัดให้รูปอยู่กลางกล่องแม่ */
+    justify-content: flex-start; /* จัดให้รูปอยู่กลางกล่องแม่ */
     align-items: center;   /* จัดกลางแนวตั้งภายในแถว */
     gap: 10px;            /* เว้นระยะห่างระหว่างรูป (ง่ายกว่าใช้ margin) */
     
@@ -255,11 +245,11 @@ a:visited {
 
 @keyframes fadeInLeftHero {
     from {
-        transform: translateX(-65%); 
+        transform: translateX(-5%); 
         opacity: 0;
     }
     to {
-        transform: translateX(-50%);
+        transform: translateX(0%);
         opacity: 1;
     }
 } 
@@ -274,10 +264,10 @@ a:visited {
 
 @keyframes zoomInEffect {
     from {
-        transform: translateX(-50%) scale(1.05); 
+        transform: scale(1.05); 
     }
     to {
-        transform: translateX(-50%) scale(1);   
+        transform: scale(1);   
     }
 }
 
@@ -317,6 +307,16 @@ a:visited {
         opacity: 1;
     }
 }
+
+.main-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 0px; /* ใช้ gap เป็น 0 เพราะเราจะใช้ margin-top ติดลบที่รูปเล็กแทน */
+    margin-top: 50px; /* เว้นระยะจากโลโก้ Olarnie */
+}
+
 
 /* เมื่อใน body มี checkbox ที่ถูก check */
 body:has(#menu-toggle:checked) main { visibility: hidden; }
